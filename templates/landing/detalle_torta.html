@@ -1,0 +1,243 @@
+{% extends 'landing/base.html' %}
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/detalle_torta.css' %}">
+    <script src="{% static 'js/main.js' %}"></script>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <style>
+    /* Añadir mensaje personalizado al botón */
+  model-viewer::part(ar-button)::after {
+    content: ' Ver en AR'; /* Mensaje que aparecerá al lado del ícono AR */
+    font-weight: bold;
+    margin-left: 8px;
+  }
+    </style>
+
+
+
+    
+    <title>Detalle de la Torta</title>
+</head>
+
+{% block content %}
+<div class="container my-5 pagina-detalle">
+    <div class="row">
+        <!-- Imagen principal -->
+        <div class="col-md-6 text-center">
+            <img id="imagen-sabor" class="img-fluid border rounded" src="{{ sabores.0.imagen.url }}" alt="{{ sabores.0.nombre }}">
+        </div>
+
+        <!-- Personalización de la torta -->
+        <div class="col-md-6">
+            <!-- Contenedor dinámico para el nombre de la torta y el sabor -->
+            <h1 id="nombre-torta" class="mb-3">{{ torta.nombre }} {{ sabores.0.nombre }}</h1>
+      
+            <!-- Precio Total -->
+            <div class="mt-4">
+                <span id="precio-total" class="h4 text-danger mb-4">$0</span>
+            </div>
+
+            <!-- Descripción -->
+            <div class="mt-4">
+                <p id="descripcion-sabor" class="mb-4">{{ sabores.0.descripcion }}</p>
+            </div>
+
+            <!-- Selección de tamaño -->
+            <div class="mb-3">
+                <h5>Tamaño</h5>
+                <select id="tamaño-select" class="form-select">
+                    {% for tamaño in tamaños %}
+                    <option value="{{ tamaño.id }}" data-precio="{{ tamaño.precio_base }}">
+                        {{ tamaño.nombre }} ({{ tamaño.cantidad_personas }} personas) - ${{ tamaño.precio_base|floatformat:0 }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Carrusel de Modelos 3D -->
+            <h5>Visualiza tu torta en 3D y Realidad Aumentada (RA)</h5>
+            <p class="text-muted">Explora desde tu celular cómo lucirá tu torta en el tamaño seleccionado con RA.</p>
+            <div class="text-center my-2">
+                    <model-viewer
+                        id="modelViewer"
+                        src=""
+                        ar
+                        camera-controls
+                        auto-rotate
+                        exposure="1.5"
+                        shadow-intensity="0.8"
+                        style="width: 100%; max-width: 650px; height: 350px; border: 1px solid #ddd; border-radius: 10px;">
+                    </model-viewer>
+                <p id="loadingMessage" class="text-danger d-none">No hay modelo 3D disponible para este tamaño.</p>
+            </div>
+
+            <br>
+            
+            <!-- Selección de sabor -->
+            <h5>Selección de sabor</h5>
+            <div class="mb-2">
+                <select id="selector-sabor" class="form-select">
+                    {% for sabor in sabores %}
+                    <option value="{{ sabor.id }}" data-imagen="{{ sabor.imagen.url }}" data-descripcion="{{ sabor.descripcion }}">
+                        {{ sabor.nombre }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <br>
+
+            <!-- Ingredientes extra -->
+            <h5>Ingredientes extra</h5>
+            <div class="mb-2">
+                <div class="d-flex gap-2 flex-wrap">
+                    {% for extra in ingredientes_extra %}
+                    <button 
+                        class="btn btn-outline-secondary ingrediente-extra-btn" 
+                        type="button" 
+                        data-id="{{ extra.id }}" 
+                        data-precio="{{ extra.precio }}">
+                        {{ extra.nombre }} (+${{ extra.precio|floatformat:0 }})
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <br>
+
+            <!-- Desea temática -->
+             <h5>¿Desea temática?</h5>
+            <div class="mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="tematica-check" data-precio="{{ precio_tematica }}">
+                    <label class="form-check-label" for="tematica-check">Sí, agregar temática (+${{ precio_tematica|floatformat:0 }})</label>
+                </div>
+            </div>
+            <div id="tematica-inputs" class="d-none">
+                <label for="descripcion-tematica" class="form-label">Descripción de la Temática:</label>
+                <input type="text" id="descripcion-tematica" class="form-control mb-3" placeholder="Describe la temática...">
+                <label for="imagen-tematica" class="form-label">Imagen de la Temática:</label>
+                <input type="file" id="imagen-tematica" class="form-control">
+                
+                <!-- Mensaje de ayuda para generar temática -->
+                <div class="alert alert-info mt-3 text-center" style="font-size: 0.9rem;">
+                    <p class="mb-2">¿No tienes una temática? ¡Genérala aquí!</p>
+                    <a href="{% url 'tematica_ia' %}" >Generar Pastel Temático</a>
+                </div>
+            </div>
+
+            <br>
+
+            <!-- Botón Agregar al Carrito -->
+            <div class="mb-3">
+                <button id="btn-agregar-carrito" class="btn btn-primary agregar-torta-al-carrito w-100">Agregar Torta al Carrito</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const tamañoSelect = document.getElementById("tamaño-select");
+        const ingredienteBtns = document.querySelectorAll(".ingrediente-extra-btn");
+        const tematicaCheck = document.getElementById("tematica-check");
+        const tematicaInputs = document.getElementById("tematica-inputs");
+        const precioTotalEl = document.getElementById("precio-total");
+        const saborSelect = document.getElementById("selector-sabor");
+        const imagenSabor = document.getElementById("imagen-sabor");
+        const descripcionSabor = document.getElementById("descripcion-sabor");
+        const nombreSabor = document.querySelector("h1"); // Asegúrate de que esta etiqueta contiene el nombre
+
+        const modelViewer = document.getElementById("modelViewer");
+        const loadingMessage = document.getElementById("loadingMessage");
+
+        // Validar que los elementos críticos existan en el DOM
+        if (!modelViewer || !loadingMessage) {
+            console.error("Elementos modelViewer o loadingMessage no encontrados en el DOM.");
+            return;
+        }
+
+        const tamañosData = JSON.parse('{{ tamaños_json|escapejs }}');
+
+        let precioBase = parseFloat(tamañoSelect.options[tamañoSelect.selectedIndex]?.getAttribute("data-precio")) || 0;
+        let precioIngredientes = 0;
+        let precioTematica = parseFloat(tematicaCheck?.getAttribute("data-precio")) || 0;
+
+        // Función para actualizar el precio total
+        function actualizarPrecio() {
+            let total = precioBase + precioIngredientes;
+            if (tematicaCheck?.checked) {
+                total += precioTematica;
+            }
+            precioTotalEl.textContent = `$${total.toLocaleString("es-CL")}`;
+        }
+
+        // Función para actualizar el modelo 3D en el visor
+        function actualizarModelViewer() {
+            const selectedTamañoId = tamañoSelect.value;
+            const tamañoSeleccionado = tamañosData.find((tamaño) => tamaño.id == selectedTamañoId);
+
+            if (tamañoSeleccionado && tamañoSeleccionado.src) {
+                // Mostrar el modelo y ocultar el mensaje de carga
+                modelViewer.style.display = "block";
+                loadingMessage.classList.add("d-none");
+                modelViewer.src = `{% static 'models/' %}${tamañoSeleccionado.src}`;
+            } else {
+                // Si no hay modelo, mostrar el mensaje
+                modelViewer.style.display = "none";
+                loadingMessage.classList.remove("d-none");
+            }
+        }
+
+        // Evento: Cambio en el selector de tamaños
+        tamañoSelect.addEventListener("change", function () {
+            const selectedOption = tamañoSelect.options[tamañoSelect.selectedIndex];
+            precioBase = parseFloat(selectedOption?.getAttribute("data-precio")) || 0;
+            actualizarPrecio();
+            actualizarModelViewer();
+        });
+
+        // Evento: Ingredientes extra seleccionados
+        ingredienteBtns.forEach((btn) => {
+            btn.addEventListener("click", function () {
+                const precio = parseFloat(this.getAttribute("data-precio"));
+                if (this.classList.contains("btn-outline-secondary")) {
+                    this.classList.remove("btn-outline-secondary");
+                    this.classList.add("btn-success");
+                    precioIngredientes += precio;
+                } else {
+                    this.classList.remove("btn-success");
+                    this.classList.add("btn-outline-secondary");
+                    precioIngredientes -= precio;
+                }
+                actualizarPrecio();
+            });
+        });
+
+        // Evento: Selección de temática
+        tematicaCheck?.addEventListener("change", function () {
+            tematicaInputs?.classList.toggle("d-none", !this.checked);
+            actualizarPrecio();
+        });
+
+        // Evento: Cambio de sabor
+        saborSelect?.addEventListener("change", function () {
+            const selectedOption = saborSelect.options[saborSelect.selectedIndex];
+            const nuevoNombre = selectedOption?.textContent || "Sin Nombre";
+            imagenSabor.src = selectedOption?.getAttribute("data-imagen") || "";
+            descripcionSabor.textContent = selectedOption?.getAttribute("data-descripcion") || "";
+            nombreSabor.innerHTML = `Torta - ${nuevoNombre}`; // Actualiza el nombre dinámicamente
+        });
+
+        // Inicialización al cargar la página
+        actualizarPrecio();
+        actualizarModelViewer();
+    });
+</script>
+
+    
+
+
+{% endblock %}

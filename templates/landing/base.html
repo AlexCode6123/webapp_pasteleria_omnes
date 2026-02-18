@@ -1,0 +1,179 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <link rel="shortcut icon" href="{% static 'img/omnes_sin_fondo.ico' %}" type="image/x-icon">
+    <title>{% block title %}Pastelería Omnes{% endblock %}</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/banner.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+
+    <style>
+        /* Estilo para el botón flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            text-decoration: none; /* Quitar el subrayado */
+        }
+    
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+    
+        .whatsapp-float i {
+            font-size: 28px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-light border-bottom px-3" style="background-color: pink;">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <img src="{% static 'img/omnes_sin_fondo.png' %}" alt="Logo" style="height: 50px;">
+        </a>
+        
+        <!-- Botón menú hamburguesa -->
+        <button class="navbar-toggler d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menú desktop -->
+        <div class="modules d-none d-md-flex">
+            <a href="{% url 'home' %}" class="nav-link">Inicio</a>
+            <a href="{% if request.user.is_authenticated %}{% url 'productos' %}{% else %}{% url 'login' %}{% endif %}" class="nav-link">Productos</a>
+            <a href="{% url 'servicios' %}" class="nav-link">Servicios</a>
+            <a href="{% url 'aboutus' %}" class="nav-link">Quiénes Somos</a>
+            <a href="{% url 'contacto' %}" class="nav-link">Contacto</a>
+        </div>
+
+        <!-- Iconos de usuario y carrito -->
+        <div class="icons-container d-flex align-items-center">
+            {% if request.user.is_authenticated %}
+                <!-- Usuario autenticado -->
+                <div class="dropdown">
+                    <a class="btn btn-light dropdown-toggle" href="#" role="button" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-user"></i> Bienvenido, {{ request.user.username }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                        <li><a class="dropdown-item" href="{% url 'logout' %}">Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+                <a href="{% url 'ver_carrito' %}" class="text-dark position-relative ms-3">
+                    <i class="fa-solid fa-basket-shopping fs-5"></i>
+                    <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">{{ total_productos|default:0 }}</span>
+                </a>
+            {% else %}
+                <!-- Usuario no autenticado -->
+                <a href="{% url 'login' %}" class="btn btn-light">
+                    <i class="fa-solid fa-user"></i> Iniciar Sesión
+                </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Offcanvas Navbar (Menú hamburguesa) -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menú</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% if request.user.is_authenticated %}{% url 'productos' %}{% else %}{% url 'login' %}{% endif %}">Productos</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'servicios' %}">Servicios</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'aboutus' %}">Quiénes Somos</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'contacto' %}">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/56962665734" target="_blank" class="whatsapp-float" title="Contáctanos en WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="text-center text-lg-start border-top mt-5" style="background-color: pink;">
+        <div class="container p-4">
+            <div class="row">
+                <!-- Información de la empresa -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase">Sobre Nosotros</h5>
+                    <p>
+                        Somos una pastelería dedicada a ofrecer productos 100% naturales y hechos con cariño.
+                    </p>
+                </div>
+    
+                <!-- Contáctanos -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase">Contáctanos</h5>
+                    <p>
+                        Teléfono: +56 9 6266 5734<br>
+                        Email: contacto@pasteleriaomnes.com
+                    </p>
+                    <div>
+                        <a href="#" class="text-dark me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-dark me-3"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Enlaces -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase">Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'home' %}" class="text-dark text-decoration-none">Inicio</a></li>
+                        <li><a href="{% if request.user.is_authenticated %}{% url 'productos' %}{% else %}{% url 'login' %}{% endif %}" class="text-dark text-decoration-none">Productos</a></li>
+                        <li><a href="{% url 'servicios' %}" class="text-dark text-decoration-none">Servicios</a></li>
+                        <li><a href="{% url 'aboutus' %}" class="text-dark text-decoration-none">Quiénes Somos</a></li>
+                        <li><a href="{% url 'contacto' %}" class="text-dark text-decoration-none">Contacto</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Métodos de Pago -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0 text-center">
+                    <h5 class="text-uppercase">Métodos de Pago</h5>
+                    <p class="mb-2">Pagos realizados por Webpay</p>
+                    <img src="{% static 'img/webpay-logo.png' %}" alt="Webpay Logo" class="img-fluid" style="max-width: 150px;">
+                    <small class="d-block text-muted mt-2">Tarjetas de Crédito y Débito</small>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3 bg-light">
+            © 2024 Pastelería Omnes. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Scripts colocados al final para garantizar el correcto funcionamiento -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</body>
+</html>

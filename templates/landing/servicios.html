@@ -1,0 +1,47 @@
+{% extends 'landing/base.html' %}
+{% load static %}
+{% block title %}Servicios{% endblock %}<!--Nuevo-->
+{% block content %}
+
+<h1 class="text-center mb-4 fw-bold">Servicios</h1>
+<section class="container py-5" id="servicios">
+    <div class="row">
+        <!-- Tarjeta para Pastelería Temática -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center border-0 shadow-sm">
+                <img src="{% static 'img/Pasteleria_tematica.png' %}" class="card-img-top rounded" alt="Pastelería Temática"
+				style="height: 400px;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Pastelería Temática</h5>
+                    <a href="{% url 'productos' %}" class="btn btn-primary mt-3">Ver más</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta para Coctelería -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center border-0 shadow-sm">
+                <img src="{% static 'img/cocteleria-category.png' %}" class="card-img-top rounded" alt="Coctelería" style="height: 400px
+				;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Coctelería</h5>
+                    <a href="{% url 'productos' %}" class="btn btn-primary mt-3">Ver más</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta para Generador de Pastel -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center border-0 shadow-sm">
+                <img src="{% static 'img/Pasteles-IA.png' %}" class="card-img-top rounded" alt="Generador de Pastel IA"
+				style="height: 400px;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Generador de Pastel IA</h5>
+                    <a href="{% url 'tematica_ia' %}" class="btn btn-primary mt-3">Ver más</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+/* Contacto: Asegura que estos estilos solo afecten a la sección de contacto */
+#contacto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4rem 2rem;
+    background-color: #f9f5f0;
+}
+
+#contacto h1.heading-1 {
+    font-size: 2.8rem;
+    color: #333;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Contenedor del formulario */
+#contacto form {
+    background-color: #ffffff;
+    padding: 3rem;
+    border-radius: 8px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 700px;
+    width: 100%;
+}
+
+#contacto .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-between;
+}
+
+#contacto .form-group {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+#contacto .form-group.col-md-6 {
+    width: calc(50% - 1rem);
+}
+
+#contacto .form-group label {
+    display: block;
+    font-size: 1.4rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+#contacto .form-group input,
+#contacto .form-group select {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1.4rem;
+    color: #333;
+    transition: border-color 0.3s ease;
+}
+
+#contacto .form-group input:focus,
+#contacto .form-group select:focus {
+    border-color: #c7a17a;
+    outline: none;
+}
+
+/* Botón de enviar */
+#contacto button[type="submit"] {
+    width: 100%;
+    padding: 1rem;
+    background-color: #c7a17a;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.6rem;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+}
+
+#contacto button[type="submit"]:hover {
+    background-color: #b28b65;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    #contacto .form-row {
+        flex-direction: column;
+    }
+    #contacto .form-group.col-md-6,
+    #contacto .form-group.col-md-4 {
+        width: 100%;
+    }
+}

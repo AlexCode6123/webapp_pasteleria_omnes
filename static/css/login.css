@@ -1,0 +1,106 @@
+/* Estilos globales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f5f0; /* Fondo suave */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+h2 {
+    font-size: 2.4rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Contenedor del formulario */
+form {
+    background-color: #ffffff;
+    padding: 3rem 4rem;
+    border-radius: 8px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+label {
+    display: block;
+    font-size: 1.4rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+    text-align: left;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1.4rem;
+    color: #333;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #c7a17a; /* Color del borde en foco */
+    outline: none;
+}
+
+/* Botón de enviar */
+button {
+    width: 100%;
+    padding: 1rem;
+    background-color: #c7a17a; /* Color de fondo del botón */
+    border: none;
+    border-radius: 5px;
+    font-size: 1.6rem;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+}
+
+button:hover {
+    background-color: #b28b65; /* Color del botón al pasar el mouse */
+}
+
+/* Enlace de registro */
+p {
+    font-size: 1.4rem;
+    color: #333;
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+p a {
+    color: #c7a17a;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+p a:hover {
+    text-decoration: underline;
+}
+
+/* Mensaje de error */
+.message {
+    background-color: #ffe5e5;
+    color: #e63946;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    text-align: center;
+}

@@ -1,0 +1,74 @@
+{% extends 'landing/base.html' %}
+{% load static %}
+{% block title %}Productos{% endblock %} <!--Nuevo-->
+{% block content %}
+<div class="container mt-5">
+    <!-- Lista de Productos -->
+    <h1 class="text-center mb-4 fw-bold">Lista de Productos</h1>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for producto in productos %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <!-- Contenedor de la imagen y descuento -->
+                <div class="position-relative">
+                    <a href="{% url 'detalle_producto' producto.id %}">
+                        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="card-img-top" style="height: 250px; object-fit: cover;">
+                    </a>
+                </div>
+                
+                <!-- Contenido del producto -->
+                <div class="card-body">
+                    <!-- Nombre del producto -->
+                    <h5 class="card-title">
+                        <a href="{% url 'detalle_producto' producto.id %}" class="text-decoration-none text-dark">{{ producto.nombre }}</a>
+                    </h5>
+                    <p class="card-text text-muted">{{ producto.descripcion }}</p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col">
+            <p class="text-center">No hay productos disponibles</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="container mt-5">
+    <!-- Lista de Tortas -->
+    <h1 class="text-center mb-4 fw-bold">Lista de Tortas</h1>
+    <h1 class="text-center mb-4"></h1>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for torta in tortas %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <!-- Contenedor de la imagen -->
+                <div class="position-relative">
+                    <a href="{% url 'detalle_torta' torta.id %}">
+                        <img src="{{ torta.imagen.url }}" alt="{{ torta.nombre }}" class="card-img-top" style="height: 250px; object-fit: cover;">
+                    </a>
+                </div>
+                
+                <!-- Contenido de la torta -->
+                <div class="card-body">
+                    <!-- Nombre de la torta -->
+                    <h5 class="card-title">
+                    <strong>
+                        <a href="{% url 'detalle_torta' torta.id %}" class="text-decoration-none text-dark">{{ torta.nombre }} {{ torta.sabor.nombre }}</a>
+                    </strong>
+                    </h5>
+                    <p class="card-text text-muted">{{ torta.descripcion }}</p>
+
+
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col">
+            <p class="text-center">No hay tortas disponibles</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

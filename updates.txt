@@ -1,0 +1,7 @@
+Actualización V21:
+
+* Mejora para el pago en views.py con direcciones ip de dispositivos
+* Actualización de link de librería modelo 3D (model.viewer):https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js
+en detalle_torta
+* Actualización de colores del sitio
+* Actualización de nombres de cada página

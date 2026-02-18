@@ -1,0 +1,29 @@
+.banner {
+    background-image: url('../img/pastel2.png');
+    background-size: cover;
+    background-position: center;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content-banner {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.content-banner h2 {
+    color: #333;
+    font-size: 2.5rem;
+}
+
+.content-banner a {
+    margin-top: 1.5rem;
+    padding: 0.8rem 2.5rem;
+    text-transform: uppercase;
+    border-radius: 20px;
+    font-size: 1rem;
+}

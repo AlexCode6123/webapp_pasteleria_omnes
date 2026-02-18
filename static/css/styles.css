@@ -1,0 +1,36 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+}
+
+.navbar-brand {
+    margin-left: 0; /* Asegura que el logo no se desplace */
+}
+
+.modules {
+    display: none; /* Por defecto, los módulos no se muestran */
+}
+
+/* Vista de escritorio */
+@media (min-width: 768px) {
+    .modules {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+    .navbar-toggler {
+        display: none; /* Oculta el menú hamburguesa */
+    }
+}
+
+/* Vista móvil */
+@media (max-width: 767px) {
+    .modules {
+        display: none; /* Oculta los módulos en móvil */
+    }
+    .navbar-toggler {
+        display: block; /* Asegura que el menú hamburguesa se muestre */
+    }
+}

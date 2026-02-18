@@ -1,0 +1,37 @@
+{% extends 'landing/base.html' %}
+{% load static %} <!-- Carga de etiquetas estáticas -->
+{% block title %}Contacto{% endblock %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/contacto.css' %}">
+    <title>Contáctenos</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<h1 class="text-center mb-4 fw-bold">Contáctenos</h1>
+<section class="container my-5" id="contacto">
+    <form method="POST" action="">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">Enviar</button>
+        </div>
+    </form>
+</section>
+
+<script>
+    // Procesar mensajes desde Django
+    document.addEventListener('DOMContentLoaded', function () {
+        {% if messages %}
+            {% for message in messages %}
+                Swal.fire({
+                    icon: '{% if message.tags == "success" %}success{% elif message.tags == "error" %}error{% else %}info{% endif %}',
+                    title: '{{ message|escapejs }}',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            {% endfor %}
+        {% endif %}
+    });
+</script>
+{% endblock %}

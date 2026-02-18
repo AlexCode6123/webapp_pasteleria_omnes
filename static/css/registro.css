@@ -1,0 +1,114 @@
+/* Estilos globales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f5f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* Contenedor del formulario */
+form {
+    background: #fff;
+    padding: 2.5rem 3rem;
+    border-radius: 8px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+label {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 0.3rem;
+    text-align: left;
+    display: block;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    color: #333;
+    resize: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #c7a17a;
+    outline: none;
+}
+
+/* Botón de enviar */
+button {
+    width: 100%;
+    padding: 0.8rem;
+    background: #c7a17a;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.4rem;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+}
+
+button:hover {
+    background: #b28b65;
+}
+
+/* Enlace de inicio de sesión */
+p {
+    font-size: 1.2rem;
+    color: #333;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+p a {
+    color: #c7a17a;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+p a:hover {
+    text-decoration: underline;
+}
+
+/* Mensaje de error */
+.message {
+    background: #ffe5e5;
+    color: #e63946;
+    padding: 0.8rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+/* Estilo para los textos de ayuda en los campos de entrada */
+.form-help-text {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: -5px;
+    display: block;
+}

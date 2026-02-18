@@ -1,0 +1,258 @@
+/* Asegúrate de que la clase principal esté aislada para evitar conflictos */
+.pagina-detalle {
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+    background-color: #f9f9f9;
+}
+
+.detalle-producto-container {
+    max-width: 1200px;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+.detalle-producto-imagenes {
+    flex: 1;
+}
+
+.detalle-producto-imagenes .imagen-principal {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.detalle-producto-info {
+    flex: 1;
+    padding: 0 20px;
+}
+
+.nombre-producto {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333333;
+}
+
+.precio {
+    font-size: 24px;
+    color: #ff5722;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.descripcion {
+    font-size: 16px;
+    color: #555555;
+    margin-bottom: 20px;
+}
+
+.selector-cantidad-personas,
+.relleno-extra,
+.cobertura-extra,
+.fecha-hora-retiro,
+.dedicatoria {
+    margin-bottom: 15px;
+}
+
+.selector-cantidad-personas label,
+.relleno-extra label,
+.cobertura-extra label,
+.dedicatoria label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333333;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.selector-cantidad-personas select {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.opciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.opcion {
+    padding: 8px 12px;
+    background-color: #e0e0e0;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.opcion:hover {
+    background-color: #d1d1d1;
+}
+
+.fecha-hora-retiro button {
+    padding: 8px 12px;
+    background-color: #3498db;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.fecha-hora-retiro button:hover {
+    background-color: #2980b9;
+}
+
+.opciones-dedicatoria {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+}
+
+.input-dedicatoria {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.agregar-al-carrito .btn-agregar {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff5722;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-align: center;
+}
+
+.agregar-al-carrito .btn-agregar:hover {
+    background-color: #e64a19;
+}
+
+/* Fondo del modal */
+.modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo semi-transparente */
+    z-index: 1000;
+    overflow: hidden; /* Evitar desplazamiento */
+    
+}
+
+/* Contenedor del contenido del modal */
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%; /* Ajuste para pantallas pequeñas */
+    box-sizing: border-box;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: auto; /* Centrar en ambas direcciones */
+    max-height: 80vh; /* Asegura que el modal no sea más alto que la ventana */
+    overflow-y: auto; /* Permite scroll si el contenido excede la altura */
+    margin: 10% auto;
+}
+
+/* Botón de cerrar en la esquina superior derecha */
+.cerrar-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #333;
+}
+
+/* Estilo del título */
+.modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* Estilo de las etiquetas */
+.modal-content label {
+    font-size: 1rem;
+    margin-top: 10px;
+    display: block;
+    text-align: left;
+}
+
+/* Input de fecha y select de hora */
+.modal-content input[type="date"],
+.modal-content select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+}
+
+/* Contenedor de los botones */
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* Estilo de los botones */
+.modal-buttons button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Botón de guardar con color principal */
+.modal-buttons #guardar-fecha-hora {
+    background-color: #FF6600; /* Color principal */
+    color: white;
+}
+
+.modal-buttons #guardar-fecha-hora:hover {
+    background-color: #e55a00;
+}
+
+/* Botón de cerrar con color neutro */
+.modal-buttons #cerrar-modal {
+    background-color: #aaa;
+    color: white;
+}
+
+.modal-buttons #cerrar-modal:hover {
+    background-color: #888;
+}

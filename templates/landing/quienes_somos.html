@@ -1,0 +1,76 @@
+{% extends 'landing/base.html' %}
+{% block title %}Quiénes Somos{% endblock %} <!--Nuevo-->
+{% block content %}
+{% load static %}
+
+<h1 class="text-center mb-4 fw-bold">Quiénes Somos</h1>
+<section class="container my-5" id="aboutus">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        
+        <!-- Origen Familiar -->
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                    <img src="{% static 'img/familiar-work.png' %}" alt="Origen Familiar" class="card-img-top" style="height: 250px; object-fit: cover;">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Origen Familiar</h5>
+                    <p class="card-text">
+                        Somos un servicio de pastelería y repostería que inició en 1996 por nuestra gran familia y que ha ido conquistando los corazones de nuestros clientes con nuestros servicios y productos más exquisitos.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Para cualquier momento -->
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                    <img src="{% static 'img/eventos.png' %}" alt="Para cualquier momento" class="card-img-top" style="height: 250px; object-fit: cover;">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Para cualquier momento</h5>
+                    <p class="card-text">
+                        Si se trata de un cumpleaños, bautizo o incluso una boda, la pastelería Omnes está dispuesta a ofrecer sus mejores servicios para darle un toque más delicioso a cualquier evento que estés realizando.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compromiso y calidad -->
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                    <img src="{% static 'img/calidad.png' %}" alt="Compromiso y calidad" class="card-img-top" style="height: 250px; object-fit: cover;">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Compromiso y calidad</h5>
+                    <p class="card-text">
+                        En la pastelería Omnes no solo nos preocupamos por la cantidad de productos que se deben elaborar para nuestro gran número de clientes, sino que procuramos realizar un trabajo de calidad y cariño.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mapa de Ubicación -->
+<section class="container mt-5">
+    <h1 class="text-center mb-4 fw-bold">Nuestra Ubicación</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3324.787652332601!2d-70.652743123572!3d-33.55889310307533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662da3ea0efcfb3%3A0x634c2646cd79e9ad!2sSta.%20Isabel%20de%20Hungr%C3%ADa%2010809%2C%20La%20Pintana%2C%20Regi%C3%B3n%20Metropolitana!5e0!3m2!1ses!2scl!4v1733593356562!5m2!1ses!2scl" 
+                width="100%" 
+                height="450" 
+                style="border:0; border-radius: 10px;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

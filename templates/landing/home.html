@@ -1,0 +1,92 @@
+{% extends 'landing/base.html' %}
+{% load static %}
+{% block title %}Página Principal{% endblock %}
+{% block content %}
+
+<section class="banner position-relative text-center d-flex align-items-center justify-content-center">
+    <div class="content-banner text-dark bg-overlay p-5 rounded">
+        <p class="fs-4 mb-2">Servicio de pastelería y coctelería</p>
+        <h2 class="display-5 fw-bold">100% Natural <br> Hecho con cariño</h2>
+        <a href="{% url 'productos' %}" class="btn btn-primary btn-lg mt-3">Comprar ahora</a>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row text-center">
+        <h2 class="mb-4 fw-bold">Nuestras Características</h2>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="fa-solid fa-cake-candles fs-1 text-primary"></i>
+                    <h5 class="card-title mt-3">Pastelería de Calidad</h5>
+                    <p class="card-text">Productos elaborados con los mejores ingredientes.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="fa-solid fa-hand-holding-heart fs-1 text-success"></i>
+                    <h5 class="card-title mt-3">100% Natural</h5>
+                    <p class="card-text">Comprometidos con ingredientes frescos y saludables.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="fa-solid fa-seedling fs-1 text-warning"></i>
+                    <h5 class="card-title mt-3">Sostenibilidad</h5>
+                    <p class="card-text">Apoyamos prácticas responsables con el medio ambiente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row text-center">
+        <h2 class="mb-4 fw-bold">Nuestros Servicios</h2>
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <img src="{% static 'img/familiar-work.png' %}" class="card-img-top img-fluid rounded" alt="Pastelería"
+                style="height: 500px;">
+                <div class="card-body">
+                    <h5 class="card-title">Servicio de Pastelería</h5>
+                    <p class="card-text">Tortas, pasteles y productos artesanales para cada ocasión.</p>
+                    <a href="{% url 'productos' %}" class="btn btn-outline-primary">Ver más</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <img src="{% static 'img/cocteleria-category.png' %}" class="card-img-top img-fluid rounded" alt="Coctelería"
+                style="height: 500px;">
+                <div class="card-body">
+                    <h5 class="card-title">Servicio de Coctelería</h5>
+                    <p class="card-text">Bocadillos y aperitivos para acompañar tus celebraciones.</p>
+                    <a href="{% url 'servicios' %}" class="btn btn-outline-success">Ver más</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        {% if messages %}
+            {% for message in messages %}
+                Swal.fire({
+                    icon: '{% if message.tags == "success" %}success{% elif message.tags == "error" %}error{% else %}info{% endif %}',
+                    title: '{{ message }}',
+                    showConfirmButton: true,
+                    timer: 3000
+                });
+            {% endfor %}
+        {% endif %}
+    });
+</script>
+
+
+
+{% endblock %}

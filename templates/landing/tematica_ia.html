@@ -1,0 +1,78 @@
+{% extends 'landing/base.html' %}
+{% load static %}
+
+{% block title %}Temática Personalizada{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background-image: url("{% static 'img/bg.jpg' %}");
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+    }
+
+    .form-container {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-custom {
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+<div class="container my-5">
+    <h1 class="text-center text mb-4">Generar Temática Personalizada para Torta</h1>
+    <p class="text-center text-muted">Consiera que los tiempos de preparación de tu pastel están sujetos a la dificultad de la temática.</p>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    {% if not image_url %}
+        <!-- Formulario para crear la imagen -->
+        <div class="form-container mx-auto" style="max-width: 600px;">
+            <form method="post" action="{% url 'tematica_ia' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_shape" class="form-label">Forma</label>
+                    <input type="text" name="shape" class="form-control" id="id_shape" placeholder="Ejemplo: redonda" required>
+                </div>
+                <div class="mb-3">
+                    <label for="id_color" class="form-label">Color</label>
+                    <input type="text" name="color" class="form-control" id="id_color" placeholder="Ejemplo: azul pastel" required>
+                </div>
+                <div class="mb-3">
+                    <label for="id_decorations" class="form-label">Decoraciones</label>
+                    <input type="text" name="decorations" class="form-control" id="id_decorations" placeholder="Ejemplo: flores y perlas" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100 btn-custom">Generar Imagen</button>
+            </form>
+        </div>
+    {% else %}
+        <!-- Mostrar la imagen generada -->
+        <div class="text-center my-4">
+            <img src="{{ image_url }}" alt="Torta Generada" class="img-fluid rounded shadow">
+        </div>
+
+        <div class="text-center">
+            <!-- Botón para descargar la imagen -->
+            <form method="get" action="{% url 'descargar_tematica_ia' %}" class="d-inline">
+                <button type="submit" class="btn btn-success mx-2 btn-custom">Descargar Imagen</button>
+            </form>
+
+            <!-- Botón para regenerar la imagen -->
+            <form method="post" action="{% url 'tematica_ia' %}" class="d-inline">
+                {% csrf_token %}
+                <input type="hidden" name="shape" value="{{ request.POST.shape }}">
+                <input type="hidden" name="color" value="{{ request.POST.color }}">
+                <input type="hidden" name="decorations" value="{{ request.POST.decorations }}">
+                <button type="submit" class="btn btn-warning mx-2 btn-custom">Regenerar Imagen</button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

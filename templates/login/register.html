@@ -1,0 +1,55 @@
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/registro.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> <!-- Incluye SweetAlert -->
+    <title>Registro</title>
+   
+</head>
+
+<div class="container">
+    <div class="register-card">
+        <form method="POST">
+            {% csrf_token %}
+            <h2>Registro</h2>
+            
+            <!-- Mostrar errores generales debajo del título -->
+            {% if form.non_field_errors %}
+                <div class="message">
+                    {% for error in form.non_field_errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <!-- Mostrar errores específicos del campo -->
+                {% for error in field.errors %}
+                    <div class="message">{{ error }}</div>
+                {% endfor %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+            {% endfor %}
+            
+            <button type="submit" style="background-color: pink;">Registrarse</button>
+            <p>¿Ya tienes una cuenta? <a href="{% url 'login' %}" style="color: pink;">Inicia sesión aquí</a></p>
+        </form>        
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        {% if messages %}
+            {% for message in messages %}
+                Swal.fire({
+                    icon: '{% if message.tags == "success" %}success{% elif message.tags == "error" %}error{% else %}info{% endif %}',
+                    title: '{{ message }}',
+                    showConfirmButton: true,
+                    timer: 3000
+                });
+            {% endfor %}
+        {% endif %}
+    });
+</script>
